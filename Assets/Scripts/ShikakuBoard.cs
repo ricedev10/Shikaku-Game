@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Threading.Tasks;
 using UI;
 using UnityEngine;
 using UnityEngine.Events;
@@ -60,10 +58,17 @@ public class ShikakuBoard : View
 
 	private async Awaitable<ShikakuPuzzle> LoadPuzzle()
 	{
+#if !UNITY_WEBGL || UNITY_EDITOR
 		await Awaitable.BackgroundThreadAsync();
+#endif
+
 		ShikakuPuzzle shikakuPuzzle = new ShikakuPuzzle(
 			Height, Width, MaxArea, UseRandomSeed ? null : Seed
 		);
+
+#if !UNITY_WEBGL || UNITY_EDITOR
+		await Awaitable.MainThreadAsync();
+#endif
 		return shikakuPuzzle;
 	}
 
